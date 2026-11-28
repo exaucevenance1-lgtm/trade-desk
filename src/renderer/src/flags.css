@@ -1,0 +1,17 @@
+/* Drapeaux (flag-icons, MIT) : uniquement ceux utilisés, pour ne pas embarquer 500 SVG. */
+.fi { background-size: contain; background-position: 50%; background-repeat: no-repeat; position: relative; display: inline-block; width: 1.333333em; line-height: 1em; }
+.fi::before { content: "\00a0"; }
+.fi-gb { background-image: url('../../../node_modules/flag-icons/flags/4x3/gb.svg'); }
+.fi-fr { background-image: url('../../../node_modules/flag-icons/flags/4x3/fr.svg'); }
+.fi-de { background-image: url('../../../node_modules/flag-icons/flags/4x3/de.svg'); }
+.fi-us { background-image: url('../../../node_modules/flag-icons/flags/4x3/us.svg'); }
+.fi-ca { background-image: url('../../../node_modules/flag-icons/flags/4x3/ca.svg'); }
+.fi-jp { background-image: url('../../../node_modules/flag-icons/flags/4x3/jp.svg'); }
+.fi-cn { background-image: url('../../../node_modules/flag-icons/flags/4x3/cn.svg'); }
+.fi-hk { background-image: url('../../../node_modules/flag-icons/flags/4x3/hk.svg'); }
+.fi-sg { background-image: url('../../../node_modules/flag-icons/flags/4x3/sg.svg'); }
+.fi-au { background-image: url('../../../node_modules/flag-icons/flags/4x3/au.svg'); }
+.fi-eu { background-image: url('../../../node_modules/flag-icons/flags/4x3/eu.svg'); }
+.fi-nz { background-image: url('../../../node_modules/flag-icons/flags/4x3/nz.svg'); }
+.fi-ch { background-image: url('../../../node_modules/flag-icons/flags/4x3/ch.svg'); }
+.fi-un { background-image: url('../../../node_modules/flag-icons/flags/4x3/un.svg'); }

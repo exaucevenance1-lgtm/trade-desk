@@ -1,0 +1,15 @@
+node_modules/
+out/
+dist/
+release/
+*.log
+# données et secrets de l'utilisateur : jamais dans le dépôt
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+.env
+.env.*
+secrets/
+userdata/
+build/release-notes.md

@@ -1,0 +1,50 @@
+# Publication d'une version : déclenchée par une étiquette « vX.Y.Z » (ex. git tag v0.2.0 && git push origin v0.2.0).
+# 1. récupère le code  2. installe les dépendances  3. vérifie et teste  4. compile
+# 5. construit l'installateur .exe et la version portable  6. les publie dans une GitHub Release
+#    avec latest.yml (mises à jour automatiques) et les notes de version tirées de CHANGELOG.md.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write # nécessaire pour créer la Release et y déposer les fichiers
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Vérifier que l'étiquette correspond à la version de package.json
+        shell: bash
+        run: |
+          PKG="v$(node -p "require('./package.json').version")"
+          if [ "$PKG" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::L'étiquette $GITHUB_REF_NAME ne correspond pas à la version de package.json ($PKG). Utilisez « npm version »."
+            exit 1
+          fi
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Vérifier le typage
+        run: npm run typecheck
+
+      - name: Tests unitaires
+        run: npm test
+
+      - name: Préparer les notes de version
+        run: node scripts/release-notes.mjs
+
+      - name: Construire et publier sur GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }} # jeton fourni automatiquement par GitHub, aucun secret à créer
+        run: npm run build && npx electron-builder --win --publish always -c.releaseInfo.releaseNotesFile=build/release-notes.md

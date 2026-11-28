@@ -1,0 +1,126 @@
+{
+  "name": "trade-desk",
+  "productName": "TRADE DESK",
+  "version": "0.1.0",
+  "description": "Assistant de trading pour Windows : calcul de position, risque, graphiques, alertes, sessions (aucun envoi d'ordre).",
+  "private": true,
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "dist:win": "electron-vite build && electron-builder --win --publish never",
+    "preview:web": "vite --config vite.renderer.config.ts",
+    "start": "electron-vite preview",
+    "smoke": "electron-vite build && node scripts/smoke.mjs démo && node scripts/smoke.mjs réel",
+    "release": "electron-vite build && electron-builder --win --publish always",
+    "dist:local": "electron-vite build && node scripts/dist-local.mjs"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@fontsource/roboto": "^5.3.0",
+    "@fontsource/roboto-mono": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/topojson-client": "^3.1.5",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "flag-icons": "^7.6.0",
+    "lightweight-charts": "^5.3.0",
+    "material-symbols": "^0.49.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "topojson-client": "^3.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "world-atlas": "^2.0.2",
+    "ws": "^8.23.1"
+  },
+  "author": {
+    "name": "TRADE DESK"
+  },
+  "homepage": "https://github.com/",
+  "build": {
+    "appId": "com.tradedesk.app",
+    "productName": "TRADE DESK",
+    "copyright": "TRADE DESK — assistant de trading, aucun envoi d’ordre",
+    "directories": {
+      "output": "release/${version}",
+      "buildResources": "build"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bridge",
+        "to": "bridge",
+        "filter": [
+          "*.py"
+        ]
+      },
+      {
+        "from": "resources",
+        "to": "resources"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "build/icon.png"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "TRADE-DESK-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TRADE DESK",
+      "installerLanguages": [
+        "fr_FR"
+      ],
+      "language": "1036",
+      "artifactName": "TRADE-DESK-Setup-${version}.${ext}",
+      "uninstallDisplayName": "TRADE DESK",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "TRADE-DESK-Portable-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
